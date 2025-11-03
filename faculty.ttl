@@ -1,0 +1,934 @@
+@prefix rvr: <http://example.org/rvrcollege/faculty#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# -----------------
+# Schema Definitions
+# -----------------
+
+rvr:FacultyMember a owl:Class ;
+    owl:equivalentClass foaf:Person .
+rvr:GuidanceRecord a owl:Class .
+
+# Define object properties (relationships)
+rvr:hasGuidanceRecord a owl:ObjectProperty ;
+    rdfs:domain foaf:Person ;
+    rdfs:range rvr:GuidanceRecord .
+rvr:guidanceFor a owl:ObjectProperty ;
+    rdfs:domain rvr:GuidanceRecord ;
+    rdfs:range foaf:Person .
+
+# Define datatype properties (attributes)
+rvr:hasName a owl:DatatypeProperty ; rdfs:domain foaf:Person ; rdfs:range xsd:string .
+rvr:hasDesignation a owl:DatatypeProperty ; rdfs:domain foaf:Person ; rdfs:range xsd:string .
+rvr:hasQualifications a owl:DatatypeProperty ; rdfs:domain foaf:Person ; rdfs:range xsd:string .
+rvr:dateOfJoining a owl:DatatypeProperty ; rdfs:domain foaf:Person ; rdfs:range xsd:date .
+rvr:totalExperience a owl:DatatypeProperty ; rdfs:domain foaf:Person ; rdfs:range xsd:string .
+rvr:areaOfSpecialization a owl:DatatypeProperty ; rdfs:domain foaf:Person ; rdfs:range xsd:string .
+rvr:hasResearchInterests a owl:DatatypeProperty ; rdfs:domain foaf:Person ; rdfs:range xsd:string .
+rvr:totalPublications a owl:DatatypeProperty ; rdfs:domain foaf:Person ; rdfs:range xsd:integer .
+rvr:journalPublications a owl:DatatypeProperty ; rdfs:domain foaf:Person ; rdfs:range xsd:integer .
+rvr:conferencePublications a owl:DatatypeProperty ; rdfs:domain foaf:Person ; rdfs:range xsd:integer .
+rvr:patentsCount a owl:DatatypeProperty ; rdfs:domain foaf:Person ; rdfs:range xsd:integer .
+rvr:hIndexScopus a owl:DatatypeProperty ; rdfs:domain foaf:Person ; rdfs:range xsd:integer .
+rvr:hIndexWebOfScience a owl:DatatypeProperty ; rdfs:domain foaf:Person ; rdfs:range xsd:integer .
+rvr:hIndexGoogleScholar a owl:DatatypeProperty ; rdfs:domain foaf:Person ; rdfs:range xsd:integer .
+rvr:citationScopus a owl:DatatypeProperty ; rdfs:domain foaf:Person ; rdfs:range xsd:integer .
+rvr:citationWebOfScience a owl:DatatypeProperty ; rdfs:domain foaf:Person ; rdfs:range xsd:integer .
+rvr:citationGoogleScholar a owl:DatatypeProperty ; rdfs:domain foaf:Person ; rdfs:range xsd:integer .
+rvr:hasProfessionalMembership a owl:DatatypeProperty ; rdfs:domain foaf:Person ; rdfs:range xsd:string .
+rvr:hasCellNumber a owl:DatatypeProperty ; rdfs:domain foaf:Person ; rdfs:range xsd:long .
+rvr:hasEmail a owl:DatatypeProperty ; rdfs:domain foaf:Person ; rdfs:range xsd:string .
+rvr:phdAwarded a owl:DatatypeProperty ; rdfs:domain rvr:GuidanceRecord ; rdfs:range xsd:integer .
+rvr:phdOngoing a owl:DatatypeProperty ; rdfs:domain rvr:GuidanceRecord ; rdfs:range xsd:integer .
+rvr:mastersGuided a owl:DatatypeProperty ; rdfs:domain rvr:GuidanceRecord ; rdfs:range xsd:integer .
+rvr:graduatesGuided a owl:DatatypeProperty ; rdfs:domain rvr:GuidanceRecord ; rdfs:range xsd:integer .
+
+# -----------------
+# Instance Data for All 31 Faculty Entities
+# -----------------
+
+# 1. Dr. Sreelatha Malempati
+rvr:SreelathaMalempati a rvr:FacultyMember ;
+    rvr:hasName "Dr. Sreelatha Malempati" ;
+    rvr:hasDesignation "Professor &amp; HoD" ;
+    rvr:hasQualifications "M.Tech, Ph.D." ;
+    rvr:dateOfJoining "1995-08-09"^^xsd:date ;
+    rvr:totalExperience "30 Y 2 M" ;
+    rvr:areaOfSpecialization "N/A" ;
+    rvr:hasResearchInterests "Data Mining &amp; Security" ;
+    rvr:totalPublications 44 ;
+    rvr:journalPublications 32 ;
+    rvr:conferencePublications 12 ;
+    rvr:patentsCount 1 ;
+    rvr:hIndexScopus 0 ;
+    rvr:hIndexWebOfScience 0 ;
+    rvr:hIndexGoogleScholar 0 ;
+    rvr:citationScopus 0 ;
+    rvr:citationWebOfScience 0 ;
+    rvr:citationGoogleScholar 0 ;
+    rvr:hasProfessionalMembership "Professional Member ACM India, Life Member ISTE" ;
+    rvr:hasEmail "lathmoturise@gmail.com" ;
+    rvr:hasCellNumber 9490723832 ;
+    rvr:hasGuidanceRecord rvr:SreelathaMalempatiGuidance .
+rvr:SreelathaMalempatiGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:SreelathaMalempati ;
+    rvr:phdAwarded 6 ;
+    rvr:phdOngoing 7 ;
+    rvr:mastersGuided 0 ;
+    rvr:graduatesGuided 0 .
+
+# 2. Dr. Chaparala Aparna
+rvr:ChaparalaAparna a rvr:FacultyMember ;
+    rvr:hasName "Dr. Chaparala Aparna" ;
+    rvr:hasDesignation "Professor" ;
+    rvr:hasQualifications "Ph.D." ;
+    rvr:dateOfJoining "2004-06-07"^^xsd:date ;
+    rvr:totalExperience "21 Y 4 M" ;
+    rvr:areaOfSpecialization "Databases" ;
+    rvr:hasResearchInterests "Machine Learning, Optimization" ;
+    rvr:totalPublications 4 ;
+    rvr:journalPublications 3 ;
+    rvr:conferencePublications 1 ;
+    rvr:patentsCount 0 ;
+    rvr:hIndexScopus 5 ;
+    rvr:hIndexWebOfScience 2 ;
+    rvr:hIndexGoogleScholar 7 ;
+    rvr:citationScopus 81 ;
+    rvr:citationWebOfScience 7 ;
+    rvr:citationGoogleScholar 166 ;
+    rvr:hasProfessionalMembership "ACM Research Inc: Fremont, CA, US" ;
+    rvr:hasEmail "aparna@rvrjc.ac.in" ;
+    rvr:hasCellNumber 9959785795 ;
+    rvr:hasGuidanceRecord rvr:ChaparalaAparnaGuidance .
+rvr:ChaparalaAparnaGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:ChaparalaAparna ;
+    rvr:phdAwarded 2 ;
+    rvr:phdOngoing 4 ;
+    rvr:mastersGuided 16 ;
+    rvr:graduatesGuided 0 .
+
+# 3. Dr. R.lakshmi Tulasi
+rvr:RLakshmiTulasi a rvr:FacultyMember ;
+    rvr:hasName "Dr. R.lakshmi Tulasi" ;
+    rvr:hasDesignation "Professor" ;
+    rvr:hasQualifications "Ph.D (CSE), M.Tech (CSE)" ;
+    rvr:dateOfJoining "2018-07-05"^^xsd:date ;
+    rvr:totalExperience "7 Y 3 M" ;
+    rvr:areaOfSpecialization "CSE" ;
+    rvr:hasResearchInterests "Information Retrieval, Machine Learning" ;
+    rvr:totalPublications 49 ;
+    rvr:journalPublications 36 ;
+    rvr:conferencePublications 13 ;
+    rvr:patentsCount 0 ;
+    rvr:hIndexScopus 0 ;
+    rvr:hIndexWebOfScience 0 ;
+    rvr:hIndexGoogleScholar 0 ;
+    rvr:citationScopus 0 ;
+    rvr:citationWebOfScience 0 ;
+    rvr:citationGoogleScholar 0 ;
+    rvr:hasProfessionalMembership "Professional Member, ACM India Life Member, Indian Society for Technical Education Life member, International Association of Computer Science and Information Technology" ;
+    rvr:hasEmail "rltulasi.2002@gmail.com" ;
+    rvr:hasCellNumber 9440823573 ;
+    rvr:hasGuidanceRecord rvr:RLakshmiTulasiGuidance .
+rvr:RLakshmiTulasiGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:RLakshmiTulasi ;
+    rvr:phdAwarded 0 ;
+    rvr:phdOngoing 0 ;
+    rvr:mastersGuided 30 ;
+    rvr:graduatesGuided 0 .
+#BVPR Sir
+rvr:BoyapatiVaraprasadRao a rvr:FacultyMember ;
+    rvr:hasName "Dr. Boyapati Varaprasad Rao" ;
+    rvr:hasDesignation "Professor" ;
+    rvr:hasQualifications "Ph.D, M.Tech" ;
+    rvr:dateOfJoining "2006-06-30"^^xsd:date ;
+    rvr:totalExperience "19 Y 3 M" ;
+    rvr:areaOfSpecialization "Image Processing & Machine Learning" ;
+    rvr:hasResearchInterests "Image Processing, Machine Learning" ;
+    rvr:totalPublications 16 ;
+    rvr:journalPublications 15 ;
+    rvr:conferencePublications 1 ;
+    rvr:patentsCount 1 ;
+    rvr:hIndexScopus 0 ;
+    rvr:hIndexWebOfScience 0 ;
+    rvr:hIndexGoogleScholar 0 ;
+    rvr:citationScopus 0 ;
+    rvr:citationWebOfScience 0 ;
+    rvr:citationGoogleScholar 0 ;
+    rvr:hasProfessionalMembership "Member, International Association of Engineers" ;
+    rvr:hasEmail "boyapativaraprasad@gmail.com" ;
+    rvr:hasCellNumber 9849727799 ;
+    rvr:hasGuidanceRecord rvr:BoyapatiVaraprasadRaoGuidance .
+
+rvr:BoyapatiVaraprasadRaoGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:BoyapatiVaraprasadRao ;
+    rvr:phdAwarded 0 ;
+    rvr:phdOngoing 0 ;
+    rvr:mastersGuided 14 ;
+    rvr:graduatesGuided 0 .
+# 5. Dr. Meda Srikanth
+rvr:MedaSrikanth a rvr:FacultyMember ;
+    rvr:hasName "Dr. Meda Srikanth" ;
+    rvr:hasDesignation "Professor" ;
+    rvr:hasQualifications "M.Tech, Ph.D" ;
+    rvr:dateOfJoining "2006-02-08"^^xsd:date ;
+    rvr:totalExperience "19 Y 8 M" ;
+    rvr:areaOfSpecialization "Machine Learning" ;
+    rvr:hasResearchInterests "Machine Learning" ;
+    rvr:totalPublications 22  ;
+    rvr:journalPublications 19  ;
+    rvr:conferencePublications 3  ;
+    rvr:patentsCount 0  ;
+    rvr:hIndexScopus 0  ;
+    rvr:hIndexWebOfScience 0  ;
+    rvr:hIndexGoogleScholar 0  ;
+    rvr:citationScopus 0  ;
+    rvr:citationWebOfScience 0  ;
+    rvr:citationGoogleScholar 0  ;
+    rvr:hasProfessionalMembership "Professional Member, ACM India" ;
+    rvr:hasEmail "medasrikanth@gmail.com" ;
+    rvr:hasCellNumber 9618455466 ;
+    rvr:hasGuidanceRecord rvr:MedaSrikanthGuidance .
+
+rvr:MedaSrikanthGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:MedaSrikanth ;
+    rvr:phdAwarded 0  ;
+    rvr:phdOngoing 0  ;
+    rvr:mastersGuided 10  ;
+    rvr:graduatesGuided 40  .
+
+# 6. Sri. Chekka Ratna Babu
+rvr:ChekkaRatnaBabu a rvr:FacultyMember ;
+    rvr:hasName "Sri. Chekka Ratna Babu" ;
+    rvr:hasDesignation "Associate Professor" ;
+    rvr:hasQualifications "M.Tech(Ph.D)" ;
+    rvr:dateOfJoining "2003-11-25"^^xsd:date ;
+    rvr:totalExperience "21 Y 11 M" ;
+    rvr:areaOfSpecialization "CSE" ;
+    rvr:hasResearchInterests "Information & Cyber Security" ;
+    rvr:totalPublications 0  ;
+    rvr:journalPublications 0  ;
+    rvr:conferencePublications 0  ;
+    rvr:patentsCount 1  ;
+    rvr:hIndexScopus 0  ;
+    rvr:hIndexWebOfScience 0  ;
+    rvr:hIndexGoogleScholar 0  ;
+    rvr:citationScopus 0  ;
+    rvr:citationWebOfScience 0  ;
+    rvr:citationGoogleScholar 0  ;
+    rvr:hasProfessionalMembership "N/A" ;
+    rvr:hasEmail "chekka.ratnababu@gmail.com" ;
+    rvr:hasCellNumber 9665623962 ;
+    rvr:hasGuidanceRecord rvr:ChekkaRatnaBabuGuidance .
+
+rvr:ChekkaRatnaBabuGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:ChekkaRatnaBabu ;
+    rvr:phdAwarded 0  ;
+    rvr:phdOngoing 0  ;
+    rvr:mastersGuided 16  ;
+    rvr:graduatesGuided 68  .
+
+# 7. Dr. S.J.R.K Padminivalli V
+rvr:SJRkPadminivalliV a rvr:FacultyMember ;
+    rvr:hasName "Dr. S.J.R.K Padminivalli V" ;
+    rvr:hasDesignation "Associate Professor" ;
+    rvr:hasQualifications "M.Tech, Ph.D." ;
+    rvr:dateOfJoining "2011-08-01"^^xsd:date ;
+    rvr:totalExperience "14 Y 2 M" ;
+    rvr:areaOfSpecialization "CSE" ;
+    rvr:hasResearchInterests "Sentiment Analysis, Text Mining" ;
+    rvr:totalPublications 13  ;
+    rvr:journalPublications 11  ;
+    rvr:conferencePublications 2  ;
+    rvr:patentsCount 2  ;
+    rvr:hIndexScopus 2  ;
+    rvr:hIndexWebOfScience 1  ;
+    rvr:hIndexGoogleScholar 2  ;
+    rvr:citationScopus 5  ;
+    rvr:citationWebOfScience 2  ;
+    rvr:citationGoogleScholar 10  ;
+    rvr:hasProfessionalMembership "IAENG" ;
+    rvr:hasEmail "srivalliasantham@rvrjc.ac.in" ;
+    rvr:hasCellNumber 9490723832 ;
+    rvr:hasGuidanceRecord rvr:SJRkPadminivalliVGuidance .
+
+rvr:SJRkPadminivalliVGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:SJRkPadminivalliV ;
+    rvr:phdAwarded 0  ;
+    rvr:phdOngoing 0  ;
+    rvr:mastersGuided 5  ;
+    rvr:graduatesGuided 42  .
+# 8. Dr. G. Srinivasa Rao
+rvr:GSrinivasaRao a rvr:FacultyMember ;
+    rvr:hasName "Dr. G. Srinivasa Rao" ;
+    rvr:hasDesignation "Associate Professor" ;
+    rvr:hasQualifications "Ph.D" ;
+    rvr:dateOfJoining "2025-05-01"^^xsd:date ;
+    rvr:totalExperience "0 Y 5 M" ;
+    rvr:areaOfSpecialization "Pattern Recognition" ;
+    rvr:hasResearchInterests "N/A" ;
+    rvr:totalPublications 0 ;
+    rvr:journalPublications 0 ;
+    rvr:conferencePublications 0 ;
+    rvr:patentsCount 0 ;
+    rvr:hIndexScopus 0 ;
+    rvr:hIndexWebOfScience 0 ;
+    rvr:hIndexGoogleScholar 0 ;
+    rvr:citationScopus 0 ;
+    rvr:citationWebOfScience 0 ;
+    rvr:citationGoogleScholar 0 ;
+    rvr:hasProfessionalMembership "N/A" ;
+    rvr:hasEmail "gsrao4u@gmail.com" ;
+    rvr:hasCellNumber 9632414143 ;
+    rvr:hasGuidanceRecord rvr:GSrinivasaRaoGuidance .
+rvr:GSrinivasaRaoGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:GSrinivasaRao ;
+    rvr:phdAwarded 0 ;
+    rvr:phdOngoing 0 ;
+    rvr:mastersGuided 0 ;
+    rvr:graduatesGuided 0 .
+
+# 9. Dr. Zarapala Sunitha Bai
+rvr:ZarapalaSunithaBai a rvr:FacultyMember ;
+    rvr:hasName "Dr. Zarapala Sunitha Bai" ;
+    rvr:hasDesignation "Associate Professor" ;
+    rvr:hasQualifications "M.Tech, Ph.D." ;
+    rvr:dateOfJoining "2012-07-09"^^xsd:date ;
+    rvr:totalExperience "13 Y 3 M" ;
+    rvr:areaOfSpecialization "Text Mining ,Machine Learning" ;
+    rvr:hasResearchInterests "Text Mining" ;
+    rvr:totalPublications 3 ;
+    rvr:journalPublications 3 ;
+    rvr:conferencePublications 0 ;
+    rvr:patentsCount 1 ;
+    rvr:hIndexScopus 2 ;
+    rvr:hIndexWebOfScience 1 ;
+    rvr:hIndexGoogleScholar 0 ;
+    rvr:citationScopus 9 ;
+    rvr:citationWebOfScience 0 ;
+    rvr:citationGoogleScholar 0 ;
+    rvr:hasProfessionalMembership "N/A" ;
+    rvr:hasEmail "zsunithabai@gmail.com" ;
+    rvr:hasCellNumber 7013543766 ;
+    rvr:hasGuidanceRecord rvr:ZarapalaSunithaBaiGuidance .
+rvr:ZarapalaSunithaBaiGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:ZarapalaSunithaBai ;
+    rvr:phdAwarded 0 ;
+    rvr:phdOngoing 0 ;
+    rvr:mastersGuided 8 ;
+    rvr:graduatesGuided 18 .
+
+# 10. Dr. Paladugu Rama Krishna
+rvr:PaladuguRamaKrishna a rvr:FacultyMember ;
+    rvr:hasName "Dr. Paladugu Rama Krishna" ;
+    rvr:hasDesignation "Associate Professor" ;
+    rvr:hasQualifications "M.Tech, Ph.D" ;
+    rvr:dateOfJoining "2014-09-04"^^xsd:date ;
+    rvr:totalExperience "11 Y 1 M" ;
+    rvr:areaOfSpecialization "Machine Learning" ;
+    rvr:hasResearchInterests "Machine Learning" ;
+    rvr:totalPublications 4 ;
+    rvr:journalPublications 4 ;
+    rvr:conferencePublications 0 ;
+    rvr:patentsCount 1 ;
+    rvr:hIndexScopus 0 ;
+    rvr:hIndexWebOfScience 0 ;
+    rvr:hIndexGoogleScholar 0 ;
+    rvr:citationScopus 0 ;
+    rvr:citationWebOfScience 0 ;
+    rvr:citationGoogleScholar 0 ;
+    rvr:hasProfessionalMembership "N/A" ;
+    rvr:hasEmail "mails4prk@gmail.com" ;
+    rvr:hasCellNumber 7989660189 ;
+    rvr:hasGuidanceRecord rvr:PaladuguRamaKrishnaGuidance .
+rvr:PaladuguRamaKrishnaGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:PaladuguRamaKrishna ;
+    rvr:phdAwarded 0 ;
+    rvr:phdOngoing 0 ;
+    rvr:mastersGuided 0 ;
+    rvr:graduatesGuided 0 .
+
+# 11. Dr. Bhagya Lakshmi Nandipati
+rvr:BhagyaLakshmiNandipati a rvr:FacultyMember ;
+    rvr:hasName "Dr. Bhagya Lakshmi Nandipati" ;
+    rvr:hasDesignation "Associate Professor" ;
+    rvr:hasQualifications "M.Tech, Ph.D." ;
+    rvr:dateOfJoining "2024-04-01"^^xsd:date ;
+    rvr:totalExperience "1 Y 6 M" ;
+    rvr:areaOfSpecialization "CSE" ;
+    rvr:hasResearchInterests "Machine Learning, Deep Learning and Optimization Techniques" ;
+    rvr:totalPublications 14 ;
+    rvr:journalPublications 10 ;
+    rvr:conferencePublications 4 ;
+    rvr:patentsCount 0 ;
+    rvr:hIndexScopus 0 ;
+    rvr:hIndexWebOfScience 0 ;
+    rvr:hIndexGoogleScholar 0 ;
+    rvr:citationScopus 0 ;
+    rvr:citationWebOfScience 0 ;
+    rvr:citationGoogleScholar 0 ;
+    rvr:hasProfessionalMembership "ACM Membership" ;
+    rvr:hasEmail "bhagyait@gmail.com" ;
+    rvr:hasCellNumber 7093377203 ;
+    rvr:hasGuidanceRecord rvr:BhagyaLakshmiNandipatiGuidance .
+rvr:BhagyaLakshmiNandipatiGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:BhagyaLakshmiNandipati ;
+    rvr:phdAwarded 0 ;
+    rvr:phdOngoing 0 ;
+    rvr:mastersGuided 0 ;
+    rvr:graduatesGuided 0 .
+
+# 12. Sri. Eluri Ramesh
+rvr:EluriRamesh a rvr:FacultyMember ;
+    rvr:hasName "Sri. Eluri Ramesh" ;
+    rvr:hasDesignation "Assistant Professor" ;
+    rvr:hasQualifications "M.Tech(Ph.D)" ;
+    rvr:dateOfJoining "2006-02-08"^^xsd:date ;
+    rvr:totalExperience "19 Y 8 M" ;
+    rvr:areaOfSpecialization "CSE" ;
+    rvr:hasResearchInterests "Internet of Things" ;
+    rvr:totalPublications 0 ;
+    rvr:journalPublications 0 ;
+    rvr:conferencePublications 0 ;
+    rvr:patentsCount 1 ;
+    rvr:hIndexScopus 0 ;
+    rvr:hIndexWebOfScience 0 ;
+    rvr:hIndexGoogleScholar 0 ;
+    rvr:citationScopus 0 ;
+    rvr:citationWebOfScience 0 ;
+    rvr:citationGoogleScholar 0 ;
+    rvr:hasProfessionalMembership "ACM ISTE" ;
+    rvr:hasEmail "eluri.r@yahoo.com" ;
+    rvr:hasCellNumber 9492120315 ;
+    rvr:hasGuidanceRecord rvr:EluriRameshGuidance .
+rvr:EluriRameshGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:EluriRamesh ;
+    rvr:phdAwarded 0 ;
+    rvr:phdOngoing 0 ;
+    rvr:mastersGuided 6 ;
+    rvr:graduatesGuided 40 .
+# 13. Smt. Mandadi Vasavi
+rvr:MandadiVasavi a rvr:FacultyMember ;
+    rvr:hasName "Smt. Mandadi Vasavi" ;
+    rvr:hasDesignation "Assistant Professor" ;
+    rvr:hasQualifications "M.Tech" ;
+    rvr:dateOfJoining "2007-05-23"^^xsd:date ;
+    rvr:totalExperience "18 Y 5 M" ;
+    rvr:areaOfSpecialization "CSE" ;
+    rvr:hasResearchInterests "Knowledge and Data Engineering" ;
+    rvr:totalPublications 7 ;
+    rvr:journalPublications 7 ;
+    rvr:conferencePublications 0 ;
+    rvr:patentsCount 2 ;
+    rvr:hIndexScopus 2 ;
+    rvr:hIndexWebOfScience 0 ;
+    rvr:hIndexGoogleScholar 3 ;
+    rvr:citationScopus 5 ;
+    rvr:citationWebOfScience 0 ;
+    rvr:citationGoogleScholar 18 ;
+    rvr:hasProfessionalMembership "ACM, IAENG" ;
+    rvr:hasEmail "vasavilari@gmail.com" ;
+    rvr:hasCellNumber 9490114243 ;
+    rvr:hasGuidanceRecord rvr:MandadiVasaviGuidance .
+rvr:MandadiVasaviGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:MandadiVasavi ;
+    rvr:phdAwarded 0 ;
+    rvr:phdOngoing 0 ;
+    rvr:mastersGuided 2 ;
+    rvr:graduatesGuided 12 .
+
+# 14. Mr. Mabubasha
+rvr:Mabubasha a rvr:FacultyMember ;
+    rvr:hasName "Mr Mabubasha" ;
+    rvr:hasDesignation "Assistant Professor" ;
+    rvr:hasQualifications "M.Tech" ;
+    rvr:dateOfJoining "2008-08-25"^^xsd:date ;
+    rvr:totalExperience "17 Y 1 M" ;
+    rvr:areaOfSpecialization "Software Engineering" ;
+    rvr:hasResearchInterests "Software Engineering" ;
+    rvr:totalPublications 0 ;
+    rvr:journalPublications 0 ;
+    rvr:conferencePublications 0 ;
+    rvr:patentsCount 0 ;
+    rvr:hIndexScopus 0 ;
+    rvr:hIndexWebOfScience 0 ;
+    rvr:hIndexGoogleScholar 0 ;
+    rvr:citationScopus 0 ;
+    rvr:citationWebOfScience 0 ;
+    rvr:citationGoogleScholar 0 ;
+    rvr:hasProfessionalMembership "N/A" ;
+    rvr:hasEmail "mabubashar@gmail.com" ;
+    rvr:hasCellNumber 7033543766 ;
+    rvr:hasGuidanceRecord rvr:MabubashaGuidance .
+rvr:MabubashaGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:Mabubasha ;
+    rvr:phdAwarded 0 ;
+    rvr:phdOngoing 0 ;
+    rvr:mastersGuided 0 ;
+    rvr:graduatesGuided 0 .
+
+# 15. Sri. Pulicherla Siva Prasad
+rvr:PulicherlaSivaPrasad a rvr:FacultyMember ;
+    rvr:hasName "Sri. Pulicherla Siva Prasad" ;
+    rvr:hasDesignation "Assistant Professor" ;
+    rvr:hasQualifications "M.Tech (PhD)" ;
+    rvr:dateOfJoining "2008-02-01"^^xsd:date ;
+    rvr:totalExperience "17 Y 8 M" ;
+    rvr:areaOfSpecialization "N/A" ;
+    rvr:hasResearchInterests "N/A" ;
+    rvr:totalPublications 1 ;
+    rvr:journalPublications 0 ;
+    rvr:conferencePublications 1 ;
+    rvr:patentsCount 1 ;
+    rvr:hIndexScopus 2 ;
+    rvr:hIndexWebOfScience 0 ;
+    rvr:hIndexGoogleScholar 0 ;
+    rvr:citationScopus 4 ;
+    rvr:citationWebOfScience 0 ;
+    rvr:citationGoogleScholar 0 ;
+    rvr:hasProfessionalMembership "ACM" ;
+    rvr:hasEmail "prasadsiva_17@yahoo.in" ;
+    rvr:hasCellNumber 9866093651 ;
+    rvr:hasGuidanceRecord rvr:PulicherlaSivaPrasadGuidance .
+rvr:PulicherlaSivaPrasadGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:PulicherlaSivaPrasad ;
+    rvr:phdAwarded 0 ;
+    rvr:phdOngoing 0 ;
+    rvr:mastersGuided 0 ;
+    rvr:graduatesGuided 0 .
+
+# 16. Sri. Madamanchi Brahmaiah
+rvr:MadamanchiBrahmaiah a rvr:FacultyMember ;
+    rvr:hasName "Sri. Madamanchi Brahmaiah" ;
+    rvr:hasDesignation "Assistant Professor" ;
+    rvr:hasQualifications "M.Tech (CSE)" ;
+    rvr:dateOfJoining "2010-07-01"^^xsd:date ;
+    rvr:totalExperience "15 Y 3 M" ;
+    rvr:areaOfSpecialization "Computer Science" ;
+    rvr:hasResearchInterests "AI and ML" ;
+    rvr:totalPublications 10 ;
+    rvr:journalPublications 9 ;
+    rvr:conferencePublications 1 ;
+    rvr:patentsCount 1 ;
+    rvr:hIndexScopus 1 ;
+    rvr:hIndexWebOfScience 1 ;
+    rvr:hIndexGoogleScholar 1 ;
+    rvr:citationScopus 2 ;
+    rvr:citationWebOfScience 1 ;
+    rvr:citationGoogleScholar 1 ;
+    rvr:hasProfessionalMembership "IAENG, SDIWC" ;
+    rvr:hasEmail "madamanchib@gmail.com" ;
+    rvr:hasCellNumber 9490437560 ;
+    rvr:hasGuidanceRecord rvr:MadamanchiBrahmaiahGuidance .
+rvr:MadamanchiBrahmaiahGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:MadamanchiBrahmaiah ;
+    rvr:phdAwarded 0 ;
+    rvr:phdOngoing 0 ;
+    rvr:mastersGuided 0 ;
+    rvr:graduatesGuided 0 .
+
+# 17. Smt. Zareena Noorbasha
+rvr:ZareenaNoorbasha a rvr:FacultyMember ;
+    rvr:hasName "Smt. Zareena Noorbasha" ;
+    rvr:hasDesignation "Assistant Professor" ;
+    rvr:hasQualifications "M.Tech (PhD)" ;
+    rvr:dateOfJoining "2017-06-09"^^xsd:date ;
+    rvr:totalExperience "8 Y 4 M" ;
+    rvr:areaOfSpecialization "CSE" ;
+    rvr:hasResearchInterests "Machine Learning" ;
+    rvr:totalPublications 4 ;
+    rvr:journalPublications 3 ;
+    rvr:conferencePublications 1 ;
+    rvr:patentsCount 0 ;
+    rvr:hIndexScopus 0 ;
+    rvr:hIndexWebOfScience 0 ;
+    rvr:hIndexGoogleScholar 1 ;
+    rvr:citationScopus 0 ;
+    rvr:citationWebOfScience 0 ;
+    rvr:citationGoogleScholar 14 ;
+    rvr:hasProfessionalMembership "ACM, IAENG, SDIWC" ;
+    rvr:hasEmail "zareenaesc@gmail.com" ;
+    rvr:hasCellNumber 9848410430 ;
+    rvr:hasGuidanceRecord rvr:ZareenaNoorbashaGuidance .
+rvr:ZareenaNoorbashaGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:ZareenaNoorbasha ;
+    rvr:phdAwarded 0 ;
+    rvr:phdOngoing 0 ;
+    rvr:mastersGuided 0 ;
+    rvr:graduatesGuided 20 .
+
+# 18. Ms. Paruchuri Anuradha
+rvr:ParuchuriAnuradha a rvr:FacultyMember ;
+    rvr:hasName "Ms. Paruchuri Anuradha" ;
+    rvr:hasDesignation "Assistant Professor" ;
+    rvr:hasQualifications "M.Tech" ;
+    rvr:dateOfJoining "2018-07-23"^^xsd:date ;
+    rvr:totalExperience "7 Y 2 M" ;
+    rvr:areaOfSpecialization "N/A" ;
+    rvr:hasResearchInterests "Big Data Analytics, Data Mining" ;
+    rvr:totalPublications 0 ;
+    rvr:journalPublications 0 ;
+    rvr:conferencePublications 0 ;
+    rvr:patentsCount 0 ;
+    rvr:hIndexScopus 0 ;
+    rvr:hIndexWebOfScience 0 ;
+    rvr:hIndexGoogleScholar 0 ;
+    rvr:citationScopus 0 ;
+    rvr:citationWebOfScience 0 ;
+    rvr:citationGoogleScholar 0 ;
+    rvr:hasProfessionalMembership "N/A" ;
+    rvr:hasEmail "paruchuri.anuradha@gmail.com" ;
+    rvr:hasCellNumber 8885416839 ;
+    rvr:hasGuidanceRecord rvr:ParuchuriAnuradhaGuidance .
+rvr:ParuchuriAnuradhaGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:ParuchuriAnuradha ;
+    rvr:phdAwarded 0 ;
+    rvr:phdOngoing 0 ;
+    rvr:mastersGuided 0 ;
+    rvr:graduatesGuided 0 .
+
+# 19. Sri. Sajja Karthik
+rvr:SajjaKarthik a rvr:FacultyMember ;
+    rvr:hasName "Sri. Sajja Karthik" ;
+    rvr:hasDesignation "Assistant Professor" ;
+    rvr:hasQualifications "M.Tech" ;
+    rvr:dateOfJoining "2019-07-18"^^xsd:date ;
+    rvr:totalExperience "6 Y 3 M" ;
+    rvr:areaOfSpecialization "N/A" ;
+    rvr:hasResearchInterests "N/A" ;
+    rvr:totalPublications 3 ;
+    rvr:journalPublications 3 ;
+    rvr:conferencePublications 0 ;
+    rvr:patentsCount 0 ;
+    rvr:hIndexScopus 2 ;
+    rvr:hIndexWebOfScience 0 ;
+    rvr:hIndexGoogleScholar 0 ;
+    rvr:citationScopus 4 ;
+    rvr:citationWebOfScience 4 ;
+    rvr:citationGoogleScholar 0 ;
+    rvr:hasProfessionalMembership "N/A" ;
+    rvr:hasEmail "sajjakarthik@rvrjc.ac.in" ;
+    rvr:hasCellNumber 9959785795 ;
+    rvr:hasGuidanceRecord rvr:SajjaKarthikGuidance .
+rvr:SajjaKarthikGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:SajjaKarthik ;
+    rvr:phdAwarded 0 ;
+    rvr:phdOngoing 0 ;
+    rvr:mastersGuided 0 ;
+    rvr:graduatesGuided 0 .
+
+# 20. Ms. Shaik Jannathul Fridosh
+rvr:ShaikJannathulFridosh a rvr:FacultyMember ;
+    rvr:hasName "Ms. Shaik Jannathul Fridosh" ;
+    rvr:hasDesignation "Assistant Professor" ;
+    rvr:hasQualifications "M.Tech" ;
+    rvr:dateOfJoining "2020-06-09"^^xsd:date ;
+    rvr:totalExperience "5 Y 4 M" ;
+    rvr:areaOfSpecialization "N/A" ;
+    rvr:hasResearchInterests "N/A" ;
+    rvr:totalPublications 0 ;
+    rvr:journalPublications 0 ;
+    rvr:conferencePublications 0 ;
+    rvr:patentsCount 0 ;
+    rvr:hIndexScopus 0 ;
+    rvr:hIndexWebOfScience 0 ;
+    rvr:hIndexGoogleScholar 0 ;
+    rvr:citationScopus 0 ;
+    rvr:citationWebOfScience 0 ;
+    rvr:citationGoogleScholar 0 ;
+    rvr:hasProfessionalMembership "N/A" ;
+    rvr:hasEmail "shaikjannathulfridosh@gmail.com" ;
+    rvr:hasCellNumber 8919640151 ;
+    rvr:hasGuidanceRecord rvr:ShaikJannathulFridoshGuidance .
+rvr:ShaikJannathulFridoshGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:ShaikJannathulFridosh ;
+    rvr:phdAwarded 0 ;
+    rvr:phdOngoing 0 ;
+    rvr:mastersGuided 0 ;
+    rvr:graduatesGuided 0 .
+
+# 21. Mr. Veravalli Chakravarthi
+rvr:VeravalliChakravarthi a rvr:FacultyMember ;
+    rvr:hasName "Mr. Veravalli Chakravarthi" ;
+    rvr:hasDesignation "Assistant Professor" ;
+    rvr:hasQualifications "M.Tech" ;
+    rvr:dateOfJoining "2020-11-06"^^xsd:date ;
+    rvr:totalExperience "4 Y 11 M" ;
+    rvr:areaOfSpecialization "N/A" ;
+    rvr:hasResearchInterests "N/A" ;
+    rvr:totalPublications 0 ;
+    rvr:journalPublications 0 ;
+    rvr:conferencePublications 0 ;
+    rvr:patentsCount 0 ;
+    rvr:hIndexScopus 0 ;
+    rvr:hIndexWebOfScience 0 ;
+    rvr:hIndexGoogleScholar 0 ;
+    rvr:citationScopus 0 ;
+    rvr:citationWebOfScience 0 ;
+    rvr:citationGoogleScholar 0 ;
+    rvr:hasProfessionalMembership "N/A" ;
+    rvr:hasEmail "vchakra4u@gmail.com" ;
+    rvr:hasCellNumber 9963839302 ;
+    rvr:hasGuidanceRecord rvr:VeravalliChakravarthiGuidance .
+rvr:VeravalliChakravarthiGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:VeravalliChakravarthi ;
+    rvr:phdAwarded 0 ;
+    rvr:phdOngoing 0 ;
+    rvr:mastersGuided 0 ;
+    rvr:graduatesGuided 0 .
+# 1. Smt. Gaddam Mounika
+rvr:SmtGaddamMounika a rvr:FacultyMember ;
+    rvr:hasName "Smt. Gaddam Mounika" ;
+    rvr:hasDesignation "Assistant Professor" ;
+    rvr:hasQualifications "M.Tech (CSE)" ;
+    rvr:dateOfJoining "2022-06-23"^^xsd:date ;
+    rvr:totalExperience "3 Y 3 M" ;
+    rvr:areaOfSpecialization "Computer Science & Engineering" ;
+    rvr:hasResearchInterests "Cloud Computing, AI, Deep Learning & Data Mining" ;
+    rvr:totalPublications 2 ;
+    rvr:patentsCount 0 ;
+    rvr:hIndexScopus 0 ;
+    rvr:hIndexGoogleScholar 0 ;
+    rvr:hasEmail "gaddam.mounika220@gmail.com" ;
+    rvr:hasCellNumber 8500737013 ;
+    rvr:hasGuidanceRecord rvr:SmtGaddamMounikaGuidance .
+rvr:SmtGaddamMounikaGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:SmtGaddamMounika ;
+    rvr:phdAwarded 0 ;
+    rvr:phdOngoing 0 ;
+    rvr:mastersGuided 0 ;
+    rvr:graduatesGuided 0 .
+
+# 2. Mrs. Medikonduru Maithili Saisree
+rvr:MrsMedikonduruMaithiliSaisree a rvr:FacultyMember ;
+    rvr:hasName "Mrs. Medikonduru Maithili Saisree" ;
+    rvr:hasDesignation "Assistant Professor" ;
+    rvr:hasQualifications "M.Tech" ;
+    rvr:dateOfJoining "2022-07-04"^^xsd:date ;
+    rvr:totalExperience "3 Y 3 M" ;
+    rvr:areaOfSpecialization "CSE" ;
+    rvr:hasResearchInterests "Soft Computing, Deep Learning, Data Mining" ;
+    rvr:totalPublications 0 ;
+    rvr:patentsCount 0 ;
+    rvr:hIndexScopus 0 ;
+    rvr:hIndexGoogleScholar 0 ;
+    rvr:hasEmail "mvsaisree@gmail.com" ;
+    rvr:hasCellNumber 7382568307 ;
+    rvr:hasGuidanceRecord rvr:MrsMedikonduruMaithiliSaisreeGuidance .
+rvr:MrsMedikonduruMaithiliSaisreeGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:MrsMedikonduruMaithiliSaisree ;
+    rvr:phdAwarded 0 ;
+    rvr:phdOngoing 0 ;
+    rvr:mastersGuided 0 ;
+    rvr:graduatesGuided 0 .
+
+# 3. Mr. Nimmagadda Chandra Sekhar
+rvr:MrNimmagaddaChandraSekhar a rvr:FacultyMember ;
+    rvr:hasName "Mr. Nimmagadda Chandra Sekhar" ;
+    rvr:hasDesignation "Assistant Professor" ;
+    rvr:hasQualifications "M.Tech (CSE)" ;
+    rvr:dateOfJoining "2022-07-01"^^xsd:date ;
+    rvr:totalExperience "3 Y 3 M" ;
+    rvr:areaOfSpecialization "N/A" ;
+    rvr:hasResearchInterests "Artificial Intelligence, Soft Computing, Deep Learning." ;
+    rvr:totalPublications 2 ;
+    rvr:patentsCount 0 ;
+    rvr:hIndexScopus 0 ;
+    rvr:hIndexGoogleScholar 0 ;
+    rvr:hasEmail "nimmagadda65@gmail.com" ;
+    rvr:hasCellNumber 9160418145 ;
+    rvr:hasGuidanceRecord rvr:MrNimmagaddaChandraSekharGuidance .
+rvr:MrNimmagaddaChandraSekharGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:MrNimmagaddaChandraSekhar ;
+    rvr:phdAwarded 0 ;
+    rvr:phdOngoing 0 ;
+    rvr:mastersGuided 0 ;
+    rvr:graduatesGuided 0 .
+
+# 4. Smt. Alekhya Kancharla
+rvr:SmtAlekhyaKancharla a rvr:FacultyMember ;
+    rvr:hasName "Smt. Alekhya Kancharla" ;
+    rvr:hasDesignation "Assistant Professor" ;
+    rvr:hasQualifications "M.Tech (CSE)" ;
+    rvr:dateOfJoining "2024-03-20"^^xsd:date ;
+    rvr:totalExperience "1 Y 7 M" ;
+    rvr:areaOfSpecialization "N/A" ;
+    rvr:hasResearchInterests "N/A" ;
+    rvr:totalPublications 0 ;
+    rvr:patentsCount 0 ;
+    rvr:hIndexScopus 0 ;
+    rvr:hIndexGoogleScholar 0 ;
+    rvr:hasEmail "alekhyamca@gmail.com" ;
+    rvr:hasCellNumber 6303868992 ;
+    rvr:hasGuidanceRecord rvr:SmtAlekhyaKancharlaGuidance .
+rvr:SmtAlekhyaKancharlaGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:SmtAlekhyaKancharla ;
+    rvr:phdAwarded 0 ;
+    rvr:phdOngoing 0 ;
+    rvr:mastersGuided 0 ;
+    rvr:graduatesGuided 0 .
+
+# 5. Smt Jyothi Kameswari U
+rvr:SmtJyothiKameswariU a rvr:FacultyMember ;
+    rvr:hasName "Smt Jyothi Kameswari U" ;
+    rvr:hasDesignation "Assistant Professor" ;
+    rvr:hasQualifications "M.Tech" ;
+    rvr:dateOfJoining "2024-06-12"^^xsd:date ;
+    rvr:totalExperience "1 Y 4 M" ;
+    rvr:areaOfSpecialization "N/A" ;
+    rvr:hasResearchInterests "N/A" ;
+    rvr:totalPublications 0 ;
+    rvr:patentsCount 0 ;
+    rvr:hIndexScopus 0 ;
+    rvr:hIndexGoogleScholar 0 ;
+    rvr:hasEmail "kjyohti2010@gmail.com" ;
+    rvr:hasCellNumber 9490114243 ;
+    rvr:hasGuidanceRecord rvr:SmtJyothiKameswariUGuidance .
+rvr:SmtJyothiKameswariUGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:SmtJyothiKameswariU ;
+    rvr:phdAwarded 0 ;
+    rvr:phdOngoing 0 ;
+    rvr:mastersGuided 0 ;
+    rvr:graduatesGuided 0 .
+
+# 6. Smt Dhanekula Tejaswini
+rvr:SmtDhanekulaTejaswini a rvr:FacultyMember ;
+    rvr:hasName "Smt Dhanekula Tejaswini" ;
+    rvr:hasDesignation "Assistant Professor" ;
+    rvr:hasQualifications "M.Tech" ;
+    rvr:dateOfJoining "2024-06-12"^^xsd:date ;
+    rvr:totalExperience "1 Y 4 M" ;
+    rvr:areaOfSpecialization "N/A" ;
+    rvr:hasResearchInterests "N/A" ;
+    rvr:totalPublications 0 ;
+    rvr:patentsCount 0 ;
+    rvr:hIndexScopus 0 ;
+    rvr:hIndexGoogleScholar 0 ;
+    rvr:hasEmail "tejedanekula@gmail.com" ;
+    rvr:hasCellNumber 9848410430 ;
+    rvr:hasGuidanceRecord rvr:SmtDhanekulaTejaswiniGuidance .
+rvr:SmtDhanekulaTejaswiniGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:SmtDhanekulaTejaswini ;
+    rvr:phdAwarded 0 ;
+    rvr:phdOngoing 0 ;
+    rvr:mastersGuided 0 ;
+    rvr:graduatesGuided 0 .
+
+# 7. Mr. V K Pavankumar Padavala
+rvr:MrVKPavankumarPadavala a rvr:FacultyMember ;
+    rvr:hasName "Mr. V K Pavankumar Padavala" ;
+    rvr:hasDesignation "Assistant Professor" ;
+    rvr:hasQualifications "M.Tech" ;
+    rvr:dateOfJoining "2025-04-24"^^xsd:date ;
+    rvr:totalExperience "0 Y 5 M" ;
+    rvr:areaOfSpecialization "N/A" ;
+    rvr:hasResearchInterests "N/A" ;
+    rvr:totalPublications 0 ;
+    rvr:patentsCount 0 ;
+    rvr:hIndexScopus 0 ;
+    rvr:hIndexGoogleScholar 0 ;
+    rvr:hasEmail "pavankpadavala2024@gmail.com" ;
+    rvr:hasCellNumber 9944037560 ;
+    rvr:hasGuidanceRecord rvr:MrVKPavankumarPadavalaGuidance .
+rvr:MrVKPavankumarPadavalaGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:MrVKPavankumarPadavala ;
+    rvr:phdAwarded 0 ;
+    rvr:phdOngoing 0 ;
+    rvr:mastersGuided 0 ;
+    rvr:graduatesGuided 0 .
+
+# 8. Mr. Maddala Koteswara Rao
+rvr:MrMaddalaKoteswaraRao a rvr:FacultyMember ;
+    rvr:hasName "Mr. Maddala Koteswara Rao" ;
+    rvr:hasDesignation "Assistant Professor" ;
+    rvr:hasQualifications "M.Tech(Ph.D)" ;
+    rvr:dateOfJoining "2025-05-15"^^xsd:date ;
+    rvr:totalExperience "0 Y 5 M" ;
+    rvr:areaOfSpecialization "Machine Learning" ;
+    rvr:hasResearchInterests "Machine Learning" ;
+    rvr:totalPublications 2 ;
+    rvr:patentsCount 0 ;
+    rvr:hIndexScopus 0 ;
+    rvr:hIndexGoogleScholar 0 ;
+    rvr:hasEmail "mkoti.520@gmail.com" ;
+    rvr:hasCellNumber 99656239621 ;
+    rvr:hasGuidanceRecord rvr:MrMaddalaKoteswaraRaoGuidance .
+rvr:MrMaddalaKoteswaraRaoGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:MrMaddalaKoteswaraRao ;
+    rvr:phdAwarded 0 ;
+    rvr:phdOngoing 0 ;
+    rvr:mastersGuided 0 ;
+    rvr:graduatesGuided 0 .
+
+# 9. Mr. Nagulmeera Sayyed
+rvr:MrNagulmeeraSayyed a rvr:FacultyMember ;
+    rvr:hasName "Mr. Nagulmeera Sayyed" ;
+    rvr:hasDesignation "Assistant Professor" ;
+    rvr:hasQualifications "M.Tech, (Ph.D)" ;
+    rvr:dateOfJoining "2025-05-19"^^xsd:date ;
+    rvr:totalExperience "0 Y 5 M" ;
+    rvr:areaOfSpecialization "Cloud Computing" ;
+    rvr:hasResearchInterests "Cloud IoT services" ;
+    rvr:totalPublications 0 ;
+    rvr:patentsCount 0 ;
+    rvr:hIndexScopus 0 ;
+    rvr:hIndexGoogleScholar 0 ;
+    rvr:hasEmail "sdnagul@gmail.com" ;
+    rvr:hasCellNumber 9848413975 ;
+    rvr:hasGuidanceRecord rvr:MrNagulmeeraSayyedGuidance .
+rvr:MrNagulmeeraSayyedGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:MrNagulmeeraSayyed ;
+    rvr:phdAwarded 0 ;
+    rvr:phdOngoing 0 ;
+    rvr:mastersGuided 0 ;
+    rvr:graduatesGuided 0 .
+
+# 10. Mrs. Madhavi Latha Talluri
+rvr:MrsMadhaviLathaTalluri a rvr:FacultyMember ;
+    rvr:hasName "Mrs. Madhavi Latha Talluri" ;
+    rvr:hasDesignation "Assistant Professor" ;
+    rvr:hasQualifications "M.Tech(Ph.D)" ;
+    rvr:dateOfJoining "2025-06-02"^^xsd:date ;
+    rvr:totalExperience "0 Y 4 M" ;
+    rvr:areaOfSpecialization "N/A" ;
+    rvr:hasResearchInterests "N/A" ;
+    rvr:totalPublications 0 ;
+    rvr:patentsCount 0 ;
+    rvr:hIndexScopus 0 ;
+    rvr:hIndexGoogleScholar 0 ;
+    rvr:hasEmail "mikanam@gmail.com" ;
+    rvr:hasCellNumber 9110577342 ;
+    rvr:hasGuidanceRecord rvr:MrsMadhaviLathaTalluriGuidance .
+rvr:MrsMadhaviLathaTalluriGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:MrsMadhaviLathaTalluri ;
+    rvr:phdAwarded 0 ;
+    rvr:phdOngoing 0 ;
+    rvr:mastersGuided 0 ;
+    rvr:graduatesGuided 0 .
+
+# 11. Sri Krosuri Siva Prasada Rao
+rvr:SriKrosuriSivaPrasadaRao a rvr:FacultyMember ;
+    rvr:hasName "Sri Krosuri Siva Prasada Rao" ;
+    rvr:hasDesignation "Assistant Professor" ;
+    rvr:hasQualifications "M.Tech." ;
+    rvr:dateOfJoining "2011-10-31"^^xsd:date ;
+    rvr:totalExperience "13 Y 11 M" ;
+    rvr:areaOfSpecialization "Blockchain and Cyber Security" ;
+    rvr:hasResearchInterests "Cryptography and network security, data structures and algorithms" ;
+    rvr:totalPublications 0 ;
+    rvr:patentsCount 0 ;
+    rvr:hIndexScopus 0 ;
+    rvr:hIndexGoogleScholar 0 ;
+    rvr:hasEmail "sivakrosuri@gmail.com" ;
+    rvr:hasCellNumber 9669404920 ;
+    rvr:hasGuidanceRecord rvr:SriKrosuriSivaPrasadaRaoGuidance .
+rvr:SriKrosuriSivaPrasadaRaoGuidance a rvr:GuidanceRecord ;
+    rvr:guidanceFor rvr:SriKrosuriSivaPrasadaRao ;
+    rvr:phdAwarded 0 ;
+    rvr:phdOngoing 0 ;
+    rvr:mastersGuided 0 ;
+    rvr:graduatesGuided 0 .
+
